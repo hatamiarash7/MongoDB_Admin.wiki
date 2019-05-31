@@ -17,16 +17,16 @@ The config file (optional) options are:
 
 |Option|Env-variable|Definition|
 |--- |--- |--- |
-|`host`|`HOST`|The IP address  `adminMongo`  will listen on|
-|`port`|`PORT`|The Port `adminMongo` will listen on|
+|`host`|`HOST`|The IP address  `mongo-admin`  will listen on|
+|`port`|`PORT`|The Port `mongo-admin` will listen on|
 |`password`|`PASSWORD`|An application level password to add simply authentication|
-|`context`|`CONTEXT`|Setting a `context` of "dbApp" is like changing the base URL of the app and will mean the app will listen on `http://10.0.0.1:4321/dbApp`. Ommiting a context will mean the application will listen on root. Eg: `http://10.0.0.1:4321`. This setting can be useful when running `adminMongo` behind Nginx etc.|
+|`context`|`CONTEXT`|Setting a `context` of "dbApp" is like changing the base URL of the app and will mean the app will listen on `http://10.0.0.1:4321/dbApp`. Ommiting a context will mean the application will listen on root. Eg: `http://10.0.0.1:4321`. This setting can be useful when running `mongo-admin` behind Nginx etc.|
 |`monitoring`|`MONITORING`|Whether to run monitoring at regular intervals. Defaults to true or on|
 
 ### Setting a context path
 
 Setting a `context` of "dbApp" is like changing the base URL of the app and will mean the app will listen on `http://10.0.0.1:4321/dbApp`. Ommiting a context will mean the application will listen on
-root. Eg: `http://10.0.0.1:4321`. This setting can be useful when running `adminMongo` behind Nginx etc.
+root. Eg: `http://10.0.0.1:4321`. This setting can be useful when running `mongo-admin` behind Nginx etc.
 
 An example Nginx server block. Note the `location /dbApp {` and `proxy_pass http://10.0.0.1:4321/dbApp;` lines match
 the `context` set in the `/config/app.json` file.
@@ -50,6 +50,6 @@ server {
 
 ### Authentication
 
-By default `adminMongo` is not password protected. You can add password authentication by adding a `password` value to the `/config/app.json` file
-(See the Configuration section). Once added you will need to restart `adminMongo` and all routes will be protected until the correct password is added. You
+By default `mongo-admin` is not password protected. You can add password authentication by adding a `password` value to the `/config/app.json` file
+(See the Configuration section). Once added you will need to restart `mongo-admin` and all routes will be protected until the correct password is added. You
 will then be authenticated for the life of the session (60 mins by default) or if the "Logout" link is clicked.
